@@ -1,0 +1,17 @@
+{
+  "category": "metal_nut",
+  "n_train": 220,
+  "n_test": 115,
+  "n_test_anomalous": 93,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.9921798631476051,
+  "pixel_auroc": 0.9801365917746971,
+  "aupro": 0.9169334539250873,
+  "timings_s": {
+    "load_train_s": 44.1,
+    "extract_train_s": 49.6,
+    "fit_s": 55.4,
+    "load_test_s": 23.8,
+    "extract_and_score_test_s": 31.8
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "category": "grid",
+  "n_train": 264,
+  "n_test": 78,
+  "n_test_anomalous": 57,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.6683375104427737,
+  "pixel_auroc": 0.9232757383196357,
+  "aupro": 0.7440085639038329,
+  "timings_s": {
+    "load_train_s": 35.6,
+    "extract_train_s": 55.3,
+    "fit_s": 57.6,
+    "load_test_s": 18.2,
+    "extract_and_score_test_s": 25.2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "category": "zipper",
+  "n_train": 240,
+  "n_test": 151,
+  "n_test_anomalous": 119,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.9340861344537814,
+  "pixel_auroc": 0.9813860684398074,
+  "aupro": 0.9323687904674773,
+  "timings_s": {
+    "load_train_s": 50.7,
+    "extract_train_s": 65.5,
+    "fit_s": 50.3,
+    "load_test_s": 32.5,
+    "extract_and_score_test_s": 39.4
+  }
+}

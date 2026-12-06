@@ -1,0 +1,17 @@
+{
+  "category": "bottle",
+  "n_train": 209,
+  "n_test": 83,
+  "n_test_anomalous": 63,
+  "memory_bank_size": 3000,
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.9809355398219828,
+  "aupro": 0.9224080924276228,
+  "timings_s": {
+    "load_train_s": 19.1,
+    "extract_train_s": 15.8,
+    "fit_s": 9.0,
+    "load_test_s": 4.5,
+    "extract_and_score_test_s": 5.1
+  }
+}

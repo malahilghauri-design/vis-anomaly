@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Arial, sans-serif">
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f3a5f">VisAnomaly: PatchCore-lite pipeline</text>
+
+  <g font-size="13" fill="#1f3a5f">
+    <rect x="30" y="60" width="130" height="56" rx="8" fill="#e8f1f8" stroke="#2f5d8a"/>
+    <text x="95" y="84" text-anchor="middle">Input image</text>
+    <text x="95" y="102" text-anchor="middle">256 x 256</text>
+
+    <rect x="200" y="60" width="150" height="56" rx="8" fill="#e8f1f8" stroke="#2f5d8a"/>
+    <text x="275" y="84" text-anchor="middle">ResNet18 (frozen)</text>
+    <text x="275" y="102" text-anchor="middle">layer2 + layer3</text>
+
+    <rect x="390" y="60" width="150" height="56" rx="8" fill="#e8f1f8" stroke="#2f5d8a"/>
+    <text x="465" y="84" text-anchor="middle">Patch embeddings</text>
+    <text x="465" y="102" text-anchor="middle">32 x 32 grid, 384 dims</text>
+
+    <rect x="580" y="60" width="150" height="56" rx="8" fill="#e8f1f8" stroke="#2f5d8a"/>
+    <text x="655" y="84" text-anchor="middle">Memory bank</text>
+    <text x="655" y="102" text-anchor="middle">coreset 10%</text>
+
+    <rect x="200" y="180" width="150" height="56" rx="8" fill="#fdf0e0" stroke="#b56a1f"/>
+    <text x="275" y="204" text-anchor="middle">Nearest neighbour</text>
+    <text x="275" y="222" text-anchor="middle">distance + reweight</text>
+
+    <rect x="390" y="180" width="150" height="56" rx="8" fill="#fdf0e0" stroke="#b56a1f"/>
+    <text x="465" y="204" text-anchor="middle">Image score</text>
+    <text x="465" y="222" text-anchor="middle">max patch score</text>
+
+    <rect x="580" y="180" width="150" height="56" rx="8" fill="#fdf0e0" stroke="#b56a1f"/>
+    <text x="655" y="204" text-anchor="middle">Anomaly map</text>
+    <text x="655" y="222" text-anchor="middle">upsample + smooth</text>
+
+    <rect x="200" y="300" width="340" height="56" rx="8" fill="#e9f5ec" stroke="#2e7d4f"/>
+    <text x="370" y="324" text-anchor="middle">Metrics on the real test split</text>
+    <text x="370" y="342" text-anchor="middle">image AUROC, pixel AUROC, AUPRO</text>
+  </g>
+
+  <g stroke="#2f5d8a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="160" y1="88" x2="198" y2="88"/>
+    <line x1="350" y1="88" x2="388" y2="88"/>
+    <line x1="540" y1="88" x2="578" y2="88"/>
+    <line x1="655" y1="116" x2="655" y2="150"/>
+    <line x1="655" y1="208" x2="655" y2="150"/>
+    <line x1="580" y1="208" x2="542" y2="208"/>
+    <line x1="390" y1="208" x2="352" y2="208"/>
+    <line x1="275" y1="236" x2="370" y2="298"/>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+  <text x="30" y="400" font-size="12" fill="#666666">Training uses normal images only. The memory bank is built once per category; test images are scored against it.</text>
+</svg>

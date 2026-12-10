@@ -1,0 +1,59 @@
+{
+  "category": "tile",
+  "seed": 0,
+  "n_train": 230,
+  "n_test": 117,
+  "n_test_anomalous": 84,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.8733766233766233,
+  "pixel_auroc": 0.9250074639821336,
+  "aupro": 0.7573953063629085,
+  "threshold": 1.7384997862964464,
+  "threshold_n_holdout": 46,
+  "threshold_metrics": {
+    "threshold": 1.7384997862964464,
+    "precision": 0.9782608695652174,
+    "recall": 0.5357142857142857,
+    "f1": 0.6923076923076923,
+    "false_positive_rate": 0.030303030303030304,
+    "tp": 45,
+    "fp": 1,
+    "fn": 39,
+    "tn": 32
+  },
+  "defect_types": {
+    "crack": {
+      "n": 17,
+      "mean_score": 2.505365674186547,
+      "image_auroc_vs_normal": 1.0
+    },
+    "glue_strip": {
+      "n": 18,
+      "mean_score": 2.0214976099507767,
+      "image_auroc_vs_normal": 0.9882154882154882
+    },
+    "gray_stroke": {
+      "n": 16,
+      "mean_score": 1.5360594659675435,
+      "image_auroc_vs_normal": 0.6534090909090908
+    },
+    "oil": {
+      "n": 18,
+      "mean_score": 1.6887429110322079,
+      "image_auroc_vs_normal": 0.9141414141414141
+    },
+    "rough": {
+      "n": 15,
+      "mean_score": 1.7224772162231738,
+      "image_auroc_vs_normal": 0.7777777777777777
+    }
+  },
+  "timings_s": {
+    "load_train_s": 73.4,
+    "extract_train_s": 54.6,
+    "load_test_s": 50.8,
+    "extract_test_s": 48.1,
+    "fit_seed0_s": 66.5,
+    "score_seed0_s": 10.7
+  }
+}

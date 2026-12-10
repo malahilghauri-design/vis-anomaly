@@ -1,0 +1,74 @@
+{
+  "category": "cable",
+  "seed": 0,
+  "n_train": 224,
+  "n_test": 150,
+  "n_test_anomalous": 92,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.969640179910045,
+  "pixel_auroc": 0.9797950406911095,
+  "aupro": 0.9108948067074085,
+  "threshold": 1.7393592304790817,
+  "threshold_n_holdout": 45,
+  "threshold_metrics": {
+    "threshold": 1.7393592304790817,
+    "precision": 0.9487179487179487,
+    "recall": 0.8043478260869565,
+    "f1": 0.8705882352941177,
+    "false_positive_rate": 0.06896551724137931,
+    "tp": 74,
+    "fp": 4,
+    "fn": 18,
+    "tn": 54
+  },
+  "defect_types": {
+    "bent_wire": {
+      "n": 13,
+      "mean_score": 2.436155840933622,
+      "image_auroc_vs_normal": 0.9986737400530503
+    },
+    "cable_swap": {
+      "n": 12,
+      "mean_score": 1.628240629922834,
+      "image_auroc_vs_normal": 0.8663793103448276
+    },
+    "combined": {
+      "n": 11,
+      "mean_score": 2.533100983212766,
+      "image_auroc_vs_normal": 1.0
+    },
+    "cut_inner_insulation": {
+      "n": 14,
+      "mean_score": 1.9369496959742354,
+      "image_auroc_vs_normal": 0.9716748768472906
+    },
+    "cut_outer_insulation": {
+      "n": 10,
+      "mean_score": 1.9901659849450533,
+      "image_auroc_vs_normal": 0.9827586206896551
+    },
+    "missing_cable": {
+      "n": 12,
+      "mean_score": 2.628568728313993,
+      "image_auroc_vs_normal": 1.0
+    },
+    "missing_wire": {
+      "n": 10,
+      "mean_score": 2.114796219801685,
+      "image_auroc_vs_normal": 0.9913793103448276
+    },
+    "poke_insulation": {
+      "n": 10,
+      "mean_score": 1.853736022956237,
+      "image_auroc_vs_normal": 0.9482758620689655
+    }
+  },
+  "timings_s": {
+    "load_train_s": 92.8,
+    "extract_train_s": 60.1,
+    "load_test_s": 38.8,
+    "extract_test_s": 50.5,
+    "fit_seed0_s": 59.4,
+    "score_seed0_s": 8.5
+  }
+}

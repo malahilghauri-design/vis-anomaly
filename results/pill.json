@@ -1,0 +1,69 @@
+{
+  "category": "pill",
+  "seed": 0,
+  "n_train": 267,
+  "n_test": 167,
+  "n_test_anomalous": 141,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.9517184942716858,
+  "pixel_auroc": 0.9757727927963624,
+  "aupro": 0.9256584456198499,
+  "threshold": 1.282891142829283,
+  "threshold_n_holdout": 53,
+  "threshold_metrics": {
+    "threshold": 1.282891142829283,
+    "precision": 1.0,
+    "recall": 0.7446808510638298,
+    "f1": 0.8536585365853657,
+    "false_positive_rate": 0.0,
+    "tp": 105,
+    "fp": 0,
+    "fn": 36,
+    "tn": 26
+  },
+  "defect_types": {
+    "color": {
+      "n": 25,
+      "mean_score": 1.5823669453939373,
+      "image_auroc_vs_normal": 0.9446153846153846
+    },
+    "combined": {
+      "n": 17,
+      "mean_score": 1.7463198429309756,
+      "image_auroc_vs_normal": 0.9932126696832579
+    },
+    "contamination": {
+      "n": 21,
+      "mean_score": 1.5599581876305688,
+      "image_auroc_vs_normal": 0.9835164835164835
+    },
+    "crack": {
+      "n": 26,
+      "mean_score": 1.3011645897243598,
+      "image_auroc_vs_normal": 0.8594674556213018
+    },
+    "faulty_imprint": {
+      "n": 19,
+      "mean_score": 1.361955835052032,
+      "image_auroc_vs_normal": 0.9716599190283401
+    },
+    "pill_type": {
+      "n": 9,
+      "mean_score": 2.0368788579188744,
+      "image_auroc_vs_normal": 1.0
+    },
+    "scratch": {
+      "n": 24,
+      "mean_score": 1.4290307868750862,
+      "image_auroc_vs_normal": 0.9679487179487181
+    }
+  },
+  "timings_s": {
+    "load_train_s": 61.7,
+    "extract_train_s": 64.6,
+    "load_test_s": 65.4,
+    "extract_test_s": 77.2,
+    "fit_seed0_s": 70.8,
+    "score_seed0_s": 7.8
+  }
+}

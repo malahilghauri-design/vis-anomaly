@@ -1,0 +1,39 @@
+{
+  "category": "toothbrush",
+  "seed": 0,
+  "n_train": 60,
+  "n_test": 42,
+  "n_test_anomalous": 30,
+  "memory_bank_size": 1536,
+  "image_auroc": 0.8972222222222223,
+  "pixel_auroc": 0.9882751203302499,
+  "aupro": 0.8856434752597672,
+  "threshold": 1.0535306283967194,
+  "threshold_n_holdout": 12,
+  "threshold_metrics": {
+    "threshold": 1.0535306283967194,
+    "precision": 0.9090909090909091,
+    "recall": 1.0,
+    "f1": 0.9523809523809523,
+    "false_positive_rate": 0.25,
+    "tp": 30,
+    "fp": 3,
+    "fn": 0,
+    "tn": 9
+  },
+  "defect_types": {
+    "defective": {
+      "n": 30,
+      "mean_score": 2.229284418138102,
+      "image_auroc_vs_normal": 0.8972222222222223
+    }
+  },
+  "timings_s": {
+    "load_train_s": 61.3,
+    "extract_train_s": 34.9,
+    "load_test_s": 30.2,
+    "extract_test_s": 17.4,
+    "fit_seed0_s": 50.7,
+    "score_seed0_s": 4.0
+  }
+}

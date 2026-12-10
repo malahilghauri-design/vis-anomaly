@@ -2,7 +2,34 @@
 
 import numpy as np
 
-from src.metrics import aupro, compute_pro_curve, image_auroc, pixel_auroc
+from src.metrics import (aupro, compute_pro_curve, image_auroc, pixel_auroc,
+                         threshold_metrics)
+
+
+def test_threshold_metrics_perfect():
+    scores = np.array([0.1, 0.2, 0.8, 0.9])
+    labels = np.array([0, 0, 1, 1])
+    out = threshold_metrics(scores, labels, 0.5)
+    assert out["precision"] == 1.0
+    assert out["recall"] == 1.0
+    assert out["f1"] == 1.0
+    assert out["false_positive_rate"] == 0.0
+    assert (out["tp"], out["fp"], out["fn"], out["tn"]) == (2, 0, 0, 2)
+
+
+def test_threshold_metrics_partial():
+    # Threshold 0.5 flags one normal and one anomalous image.
+    scores = np.array([0.1, 0.6, 0.8, 0.9])
+    labels = np.array([0, 0, 1, 1])
+    out = threshold_metrics(scores, labels, 0.5)
+    assert out["tp"] == 2
+    assert out["fp"] == 1
+    assert out["fn"] == 0
+    assert out["tn"] == 1
+    assert out["precision"] == 2 / 3
+    assert out["recall"] == 1.0
+    assert out["false_positive_rate"] == 0.5
+    assert abs(out["f1"] - 0.8) < 1e-9
 
 
 def test_image_auroc_perfect():

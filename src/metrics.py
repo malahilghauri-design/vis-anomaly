@@ -13,6 +13,34 @@ from scipy.ndimage import label
 from sklearn.metrics import auc, roc_auc_score, roc_curve
 
 
+def threshold_metrics(scores, labels, threshold):
+    """Precision, recall, F1 and false positive rate at one threshold.
+
+    scores: image-level anomaly scores. labels: 0 normal, 1 anomalous.
+    Returns a dict of plain floats. An image is flagged anomalous when
+    its score is at least the threshold.
+    """
+    scores = np.asarray(scores)
+    labels = np.asarray(labels)
+    pred = scores >= threshold
+    tp = int(((pred == 1) & (labels == 1)).sum())
+    fp = int(((pred == 1) & (labels == 0)).sum())
+    fn = int(((pred == 0) & (labels == 1)).sum())
+    tn = int(((pred == 0) & (labels == 0)).sum())
+    precision = tp / max(tp + fp, 1)
+    recall = tp / max(tp + fn, 1)
+    f1 = 2 * precision * recall / max(precision + recall, 1e-12)
+    fpr = fp / max(fp + tn, 1)
+    return {
+        "threshold": float(threshold),
+        "precision": float(precision),
+        "recall": float(recall),
+        "f1": float(f1),
+        "false_positive_rate": float(fpr),
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+    }
+
+
 def image_auroc(scores, labels):
     return float(roc_auc_score(labels, scores))
 

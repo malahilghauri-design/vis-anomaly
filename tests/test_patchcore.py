@@ -49,3 +49,20 @@ def test_far_patch_scores_high():
     far = np.full((2, 4, 4, 16), 100.0, dtype=np.float32)
     maps = model.score_patches(far)
     assert maps.min() > 10.0
+
+
+def test_same_seed_same_bank():
+    train = _random_patches(n=32, seed=4)
+    bank_a = PatchCore(coreset_fraction=0.10, seed=0).fit(train).bank
+    bank_b = PatchCore(coreset_fraction=0.10, seed=0).fit(train).bank
+    assert np.array_equal(bank_a, bank_b)
+
+
+def test_different_seed_different_bank():
+    # With 32 images x 16 patches = 512 patches, the 30,000 pool cap does
+    # not apply, so only the coreset start differs; banks must still
+    # differ because the greedy start patch is seed-dependent.
+    train = _random_patches(n=32, seed=4)
+    bank_a = PatchCore(coreset_fraction=0.10, seed=0).fit(train).bank
+    bank_b = PatchCore(coreset_fraction=0.10, seed=1).fit(train).bank
+    assert not np.array_equal(bank_a, bank_b)

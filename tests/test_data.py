@@ -51,6 +51,16 @@ def test_load_test_shapes(tmp_path):
     assert masks[2].sum() == 0  # a normal image has an empty mask
 
 
+def test_defect_names_match_load_order(tmp_path):
+    _build_fake(tmp_path)
+    cat = MVTecCategory(tmp_path, "bottle", size=16)
+    _, labels, _ = cat.load_test()
+    names = cat.test_defect_names()
+    assert len(names) == len(labels)
+    # Directories sort alphabetically: "broken" before "good".
+    assert names == ["broken", "broken", "good", "good"]
+
+
 def test_check_dataset(tmp_path):
     _build_fake(tmp_path)
     report = check_dataset(tmp_path, ["bottle"])

@@ -18,7 +18,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-CATEGORIES = ["bottle", "grid", "metal_nut", "zipper"]
+CATEGORIES = ["bottle", "cable", "capsule", "carpet", "grid", "hazelnut",
+              "leather", "metal_nut", "pill", "screw", "tile",
+              "toothbrush", "transistor", "wood", "zipper"]
 
 
 def list_images(path):
@@ -75,6 +77,10 @@ class MVTecCategory:
                 items.append({"path": img_path, "label": label,
                               "mask_path": mask_path})
         return items
+
+    def test_defect_names(self):
+        """Defect folder name per test image, in load_test() order."""
+        return [item["path"].parent.name for item in self.test_items()]
 
     def load_test(self):
         """Load all test images, labels and masks into memory."""

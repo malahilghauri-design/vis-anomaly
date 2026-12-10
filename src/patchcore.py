@@ -44,9 +44,10 @@ def greedy_coreset(features, fraction=0.10, seed=0):
 
 
 class PatchCore:
-    def __init__(self, coreset_fraction=0.10, n_neighbours=1):
+    def __init__(self, coreset_fraction=0.10, n_neighbours=1, seed=0):
         self.coreset_fraction = coreset_fraction
         self.n_neighbours = n_neighbours
+        self.seed = seed
         self.bank = None
         self.bank_nn_dist = None
         self.nn = None
@@ -56,16 +57,18 @@ class PatchCore:
 
         The full patch pool is large (hundreds of thousands of patches),
         so a fixed-size random candidate pool is drawn first and the
-        greedy coreset is selected from that pool.
+        greedy coreset is selected from that pool. Both random draws use
+        self.seed, so the same seed reproduces the same bank.
         """
         flat = patch_features.reshape(-1, patch_features.shape[-1])
-        rng = np.random.default_rng(0)
+        rng = np.random.default_rng(self.seed)
         if len(flat) > 30000:
             pool_idx = rng.choice(len(flat), size=30000, replace=False)
             pool = flat[pool_idx]
         else:
             pool = flat
-        keep = greedy_coreset(pool, fraction=self.coreset_fraction)
+        keep = greedy_coreset(pool, fraction=self.coreset_fraction,
+                              seed=self.seed)
         self.bank = pool[keep]
         # Each bank entry's distance to its nearest other bank entry,
         # used for the reweighting.

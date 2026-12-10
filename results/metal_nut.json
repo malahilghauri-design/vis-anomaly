@@ -1,5 +1,6 @@
 {
   "category": "metal_nut",
+  "seed": 0,
   "n_train": 220,
   "n_test": 115,
   "n_test_anomalous": 93,
@@ -7,11 +8,47 @@
   "image_auroc": 0.9921798631476051,
   "pixel_auroc": 0.9801365917746971,
   "aupro": 0.9169334539250873,
+  "threshold": 1.2611796583601418,
+  "threshold_n_holdout": 44,
+  "threshold_metrics": {
+    "threshold": 1.2611796583601418,
+    "precision": 0.9680851063829787,
+    "recall": 0.978494623655914,
+    "f1": 0.9732620320855615,
+    "false_positive_rate": 0.13636363636363635,
+    "tp": 91,
+    "fp": 3,
+    "fn": 2,
+    "tn": 19
+  },
+  "defect_types": {
+    "bent": {
+      "n": 25,
+      "mean_score": 2.014170185934579,
+      "image_auroc_vs_normal": 0.9963636363636363
+    },
+    "color": {
+      "n": 22,
+      "mean_score": 1.8993678026951135,
+      "image_auroc_vs_normal": 0.9793388429752066
+    },
+    "flip": {
+      "n": 23,
+      "mean_score": 2.355450218392321,
+      "image_auroc_vs_normal": 1.0
+    },
+    "scratch": {
+      "n": 23,
+      "mean_score": 1.8150682575030523,
+      "image_auroc_vs_normal": 0.992094861660079
+    }
+  },
   "timings_s": {
-    "load_train_s": 44.1,
-    "extract_train_s": 49.6,
-    "fit_s": 55.4,
-    "load_test_s": 23.8,
-    "extract_and_score_test_s": 31.8
+    "load_train_s": 69.4,
+    "extract_train_s": 74.3,
+    "load_test_s": 25.3,
+    "extract_test_s": 19.8,
+    "fit_seed0_s": 33.8,
+    "score_seed0_s": 8.3
   }
 }

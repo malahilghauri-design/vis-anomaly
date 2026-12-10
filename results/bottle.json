@@ -1,5 +1,6 @@
 {
   "category": "bottle",
+  "seed": 0,
   "n_train": 209,
   "n_test": 83,
   "n_test_anomalous": 63,
@@ -7,11 +8,42 @@
   "image_auroc": 1.0,
   "pixel_auroc": 0.9809355398219828,
   "aupro": 0.9224080924276228,
+  "threshold": 0.8996833874297476,
+  "threshold_n_holdout": 42,
+  "threshold_metrics": {
+    "threshold": 0.8996833874297476,
+    "precision": 0.9402985074626866,
+    "recall": 1.0,
+    "f1": 0.9692307692307692,
+    "false_positive_rate": 0.2,
+    "tp": 63,
+    "fp": 4,
+    "fn": 0,
+    "tn": 16
+  },
+  "defect_types": {
+    "broken_large": {
+      "n": 20,
+      "mean_score": 2.9171559921075048,
+      "image_auroc_vs_normal": 1.0
+    },
+    "broken_small": {
+      "n": 22,
+      "mean_score": 2.803324655708961,
+      "image_auroc_vs_normal": 1.0
+    },
+    "contamination": {
+      "n": 21,
+      "mean_score": 2.5528970171538328,
+      "image_auroc_vs_normal": 1.0
+    }
+  },
   "timings_s": {
-    "load_train_s": 19.1,
-    "extract_train_s": 15.8,
-    "fit_s": 9.0,
-    "load_test_s": 4.5,
-    "extract_and_score_test_s": 5.1
+    "load_train_s": 106.2,
+    "extract_train_s": 55.3,
+    "load_test_s": 31.0,
+    "extract_test_s": 36.3,
+    "fit_seed0_s": 44.0,
+    "score_seed0_s": 15.0
   }
 }

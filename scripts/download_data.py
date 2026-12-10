@@ -3,19 +3,25 @@
 The official MVTec download page now requires a form, so this script
 fetches the same files from the public Hugging Face mirror
 (foersben/mvtec-ad), which hosts the original per-category folders under
-the same CC BY-NC-SA 4.0 licence. Only the four categories used here are
-downloaded.
+the same CC BY-NC-SA 4.0 licence. All fifteen categories are
+downloaded by default (about 1.9 GB); pass --categories to fetch a
+subset.
 
 Usage:
     python scripts/download_data.py
+    python scripts/download_data.py --categories bottle grid
 """
 
 import argparse
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from huggingface_hub import snapshot_download
 
-CATEGORIES = ["bottle", "grid", "metal_nut", "zipper"]
+from src.data import CATEGORIES  # all fifteen MVTec AD categories
+
 REPO_ID = "foersben/mvtec-ad"
 
 

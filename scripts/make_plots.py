@@ -71,7 +71,7 @@ def _overlay(image, heat, alpha=0.55):
     return ((1 - alpha) * image + alpha * coloured).astype(np.uint8)
 
 
-def plot_heatmaps(results_dir, out_path, per_category=2):
+def plot_heatmaps(results_dir, out_path, per_category=1):
     rows = []
     for npz_path in sorted(results_dir.glob("*_detail.npz")):
         data = np.load(npz_path)
@@ -79,9 +79,10 @@ def plot_heatmaps(results_dir, out_path, per_category=2):
         labels = data["labels"]
         scores = data["image_scores"]
         anomalous = np.where(labels == 1)[0]
-        # Pick the highest and the lowest scoring anomalous images.
+        # Pick the highest scoring anomalous image. One pick per category
+        # keeps the figure readable now that all 15 categories are shown.
         order = anomalous[np.argsort(scores[anomalous])]
-        picks = [order[-1], order[0]] if len(order) >= 2 else list(order)
+        picks = [order[-1]] if len(order) >= 1 else list(order)
         for idx in picks[:per_category]:
             rows.append((category, data["images"][idx],
                          data["masks"][idx], data["anomaly_maps"][idx],

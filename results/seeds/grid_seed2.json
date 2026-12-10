@@ -1,0 +1,61 @@
+{
+  "category": "grid",
+  "seed": 2,
+  "n_train": 264,
+  "n_test": 78,
+  "n_test_anomalous": 57,
+  "memory_bank_size": 3000,
+  "image_auroc": 0.6641604010025064,
+  "pixel_auroc": 0.9280275643963921,
+  "aupro": 0.7589054219934013,
+  "threshold": 1.835908264581905,
+  "threshold_n_holdout": 53,
+  "threshold_metrics": {
+    "threshold": 1.835908264581905,
+    "precision": 0.8888888888888888,
+    "recall": 0.14035087719298245,
+    "f1": 0.24242424242424243,
+    "false_positive_rate": 0.047619047619047616,
+    "tp": 8,
+    "fp": 1,
+    "fn": 49,
+    "tn": 20
+  },
+  "defect_types": {
+    "bent": {
+      "n": 12,
+      "mean_score": 1.61442758179162,
+      "image_auroc_vs_normal": 0.7420634920634921
+    },
+    "broken": {
+      "n": 12,
+      "mean_score": 1.6425582770264302,
+      "image_auroc_vs_normal": 0.7023809523809523
+    },
+    "glue": {
+      "n": 11,
+      "mean_score": 1.4959234647056157,
+      "image_auroc_vs_normal": 0.41125541125541126
+    },
+    "metal_contamination": {
+      "n": 11,
+      "mean_score": 1.6675993186696232,
+      "image_auroc_vs_normal": 0.6493506493506493
+    },
+    "thread": {
+      "n": 11,
+      "mean_score": 1.7190525374703383,
+      "image_auroc_vs_normal": 0.8051948051948052
+    }
+  },
+  "timings_s": {
+    "load_train_s": 87.8,
+    "extract_train_s": 98.2,
+    "load_test_s": 17.6,
+    "extract_test_s": 20.2,
+    "fit_seed1_s": 61.0,
+    "score_seed1_s": 4.1,
+    "fit_seed2_s": 46.9,
+    "score_seed2_s": 3.9
+  }
+}

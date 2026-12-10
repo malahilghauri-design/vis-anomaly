@@ -1,0 +1,49 @@
+{
+  "category": "bottle",
+  "seed": 1,
+  "n_train": 209,
+  "n_test": 83,
+  "n_test_anomalous": 63,
+  "memory_bank_size": 3000,
+  "image_auroc": 1.0,
+  "pixel_auroc": 0.9812746524447266,
+  "aupro": 0.9235037149871813,
+  "threshold": 0.9162514552890121,
+  "threshold_n_holdout": 42,
+  "threshold_metrics": {
+    "threshold": 0.9162514552890121,
+    "precision": 0.9402985074626866,
+    "recall": 1.0,
+    "f1": 0.9692307692307692,
+    "false_positive_rate": 0.2,
+    "tp": 63,
+    "fp": 4,
+    "fn": 0,
+    "tn": 16
+  },
+  "defect_types": {
+    "broken_large": {
+      "n": 20,
+      "mean_score": 2.939568169729617,
+      "image_auroc_vs_normal": 1.0
+    },
+    "broken_small": {
+      "n": 22,
+      "mean_score": 2.8062887273516814,
+      "image_auroc_vs_normal": 1.0
+    },
+    "contamination": {
+      "n": 21,
+      "mean_score": 2.54742221951239,
+      "image_auroc_vs_normal": 1.0
+    }
+  },
+  "timings_s": {
+    "load_train_s": 42.9,
+    "extract_train_s": 45.1,
+    "load_test_s": 20.3,
+    "extract_test_s": 18.9,
+    "fit_seed1_s": 36.9,
+    "score_seed1_s": 3.5
+  }
+}

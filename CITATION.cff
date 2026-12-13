@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "VisAnomaly: Visual Anomaly Detection for Industrial Inspection"
+type: software
+authors:
+  - family-names: "Ghauri"
+    given-names: "Malahil"
+    affiliation: "The Islamia University of Bahawalpur"
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/malahilghauri-design/vis-anomaly"
+license: MIT
+abstract: "PatchCore-lite unsupervised visual anomaly detection on all 15 MVTec AD categories with a ResNet18 backbone, measured image AUROC, pixel AUROC and AUPRO, an image scoring rule ablation, bootstrap intervals, failure analysis and recorded CPU cost."
+keywords:
+  - anomaly detection
+  - MVTec AD
+  - PatchCore
+  - computer vision
+  - evaluation

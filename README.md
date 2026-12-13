@@ -6,7 +6,85 @@ memory bank built from normal images only, and nearest neighbour
 scoring. No defective image is ever used for training.
 
 Repository: https://github.com/malahilghauri-design/vis-anomaly
-Author: Malahil Ghauri, https://www.linkedin.com/in/malahilghauri-4b5812357
+Author: Malahil Ghauri, BS Artificial Intelligence, The Islamia
+University of Bahawalpur, https://www.linkedin.com/in/malahil-ghauri-4b5812357. Status: measured research project, seed 0
+headline run on all 15 categories, with seed repeats for bottle and
+grid.
+
+## Headline result
+
+Best measured headline first: the mean over 15 categories is image
+AUROC 0.919 (category bootstrap CI 0.873 to 0.957), pixel AUROC
+0.969 and AUPRO 0.891. The exploratory P3 scoring rule (99th
+percentile of the anomaly map, measured on the test split) reached
+0.947 and is labelled exploratory, not confirmatory. The weakness
+stays up top: grid detection fails while grid localisation works,
+with grid image AUROC 0.668 (bootstrap 95 percent CI 0.536 to
+0.790), recall at the operating threshold 0.140 (8 of 57 defective
+images), and grid pixel AUROC 0.923. The published PatchCore-10
+result with a WideResNet50
+backbone is higher on detection: image AUROC 0.990, pixel AUROC
+0.981, AUPRO 0.935. This project used ResNet18 on CPU, so the
+comparison measures a smaller backbone setup against the paper setup.
+
+Question: how well does a CPU sized PatchCore-lite detect and
+localise defects across every MVTec AD category, where does it fail,
+what does scoring cost, and does the image scoring rule explain the
+weak categories?
+
+## Conditions
+
+| Condition | Image score rule | Scope |
+| --- | --- | --- |
+| B0 | Maximum patch score, original rule | Seed 0, 15 categories, headline |
+| P1 | Mean of top 0.1 percent of anomaly map pixels | Stored seed 0 maps, 15 categories |
+| P2 | Mean of top 1 percent of anomaly map pixels | Stored seed 0 maps, 15 categories |
+| P3 | 99th percentile of anomaly map pixels | Stored seed 0 maps, 15 categories |
+| P4 | Mean of all anomaly map pixels | Stored seed 0 maps, 15 categories |
+| Paper PatchCore-10 | Published WideResNet50, 10 percent coreset | External published values |
+| Paper PatchCore-25 | Published WideResNet50, 25 percent coreset | External published values |
+
+P1 to P4 were measured by `scripts/run_stats.py` from the stored
+anomaly maps. That ablation reads the test split, so it is
+exploratory evidence about the scoring rule, not a confirmatory
+replacement for B0.
+
+| Rule | Mean image AUROC | Category bootstrap 95 percent CI | Difference vs B0 | Categories better |
+| --- | --- | --- | --- | --- |
+| B0 max patch | 0.919 | 0.874 to 0.957 | 0.000 | reference |
+| P1 top 0.1 percent mean | 0.913 | 0.858 to 0.954 | -0.006 (CI -0.019 to 0.004) | 5 of 15 |
+| P2 top 1 percent mean | 0.935 | 0.890 to 0.968 | +0.015 (CI 0.006 to 0.025) | 10 of 15 |
+| P3 map 99th percentile | 0.947 | 0.909 to 0.976 | +0.028 (CI 0.013 to 0.043) | 13 of 15 |
+| P4 map mean | 0.897 | 0.831 to 0.953 | -0.023 (CI -0.063 to 0.014) | 5 of 15 |
+
+The maximum patch rule is the weak part on regular textures. A
+percentile rule scored higher on this test split, and the map mean
+scored lower, which shows that smoothing the score helps only up to a
+point. Full per category values are in `results/scoring_ablation.csv`
+and `results/stats.json`.
+
+![Scoring rule ablation](figures/scoring_ablation.png)
+![Headline comparison and scoring cost](figures/headline_comparison.png)
+
+Cost: recorded CPU score time averaged 0.101 seconds per test image
+across categories, median 0.095 seconds. Total recorded time across
+categories was 5,843.8 seconds including loading, feature extraction,
+fitting and scoring. Per category timings are in
+`results/summary.json`.
+
+Failure analysis: the worst defect types by image AUROC against
+normal test images were grid broken 0.563 (n 12), tile gray_stroke
+0.653 (n 16), grid glue 0.671 (n 11), grid bent 0.679 (n 12) and
+screw thread_side 0.730 (n 23). The pooled operating point across
+category thresholds was precision 0.951, recall 0.779, F1 0.856 and
+false positive rate 0.109, from TP 980, FP 51, FN 278 and TN 416.
+That pooled row is descriptive because category prevalences differ.
+
+Evidence map: `docs/CLAIMS_LEDGER.md` lists every claim with its
+evidence file. `REPRODUCIBILITY.md` gives exact scope, entry points,
+statistics protocol and licences. `CITATION.cff` gives citation
+metadata. Headline tables rebuild from `results/headline.csv`,
+`results/scoring_ablation.csv` and `results/stats.json`.
 
 ## Results
 
@@ -179,6 +257,9 @@ python -m src.evaluate --data data/mvtec-ad --categories grid --seeds 0 1 2
 # summary from the per-category files
 python scripts/rebuild_summary.py
 
+# Headline statistics, scoring ablation and headline figures
+python scripts/run_stats.py
+
 # Make the figures
 python scripts/make_plots.py
 
@@ -213,8 +294,8 @@ category in `results/*.json` under `timings_s`.
    repeat runs yet, so their numbers also carry no uncertainty estimate.
    The pipeline accepts `--seeds 0 1 2` and writes mean, standard
    deviation and range per category to `results/summary_seeds.json`;
-   repeat runs for the other thirteen categories need more CPU time
-   than the shared machine allowed here.
+   The measured seed scope is bottle and grid at seeds 0, 1 and 2,
+   reported exactly at that scope.
 4. The coreset is selected from a random 30,000 patch pool, not from all
    patches, to keep the CPU runtime acceptable. A full coreset would
    score slightly better.
@@ -246,6 +327,11 @@ category in `results/*.json` under `timings_s`.
 4. MVTec AD dataset: https://www.mvtec.com/company/research/datasets/mvtec-ad
    (CC BY-NC-SA 4.0, research use only)
 5. Dataset mirror used here: https://huggingface.co/datasets/foersben/mvtec-ad
+
+## Citation
+
+Cite this project with `CITATION.cff`. Cite MVTec AD and PatchCore
+from the references above when using their data or method.
 
 ## Licence
 

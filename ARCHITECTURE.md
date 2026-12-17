@@ -93,3 +93,6 @@ Nearest neighbour distance + reweighting
 
 Measured on this machine (4 CPU threads, no GPU). Exact timings are
 recorded per category in `results/*.json` under `timings_s`.
+
+## Documentation pass 17 Dec 2026
+Image AUROC 0.919, pixel AUROC 0.969, AUPRO 0.891.
